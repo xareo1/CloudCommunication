@@ -1,0 +1,15 @@
+[Unit]
+Description=GCP Cloud Sync FastAPI Service
+After=network.target
+
+[Service]
+User=GCP_KULLANICI_ADINIZ
+# Projenizin bulunduğu tam yol
+WorkingDirectory=/home/GCP_KULLANICI_ADINIZ/CloudCommunication/server
+# Sanal ortam python çalıştırıcısı
+ExecStart=/home/GCP_KULLANICI_ADINIZ/CloudCommunication/venv/bin/uvicorn main:app --host 0.0.0.0 --port 80 --workers 2
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
